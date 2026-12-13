@@ -8,7 +8,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body, html { width: 100%; height: 100%; overflow: hidden; background: #0f3d91; color: #fff; }
   canvas { display: block; width: 100%; height: 100%; position: fixed; inset: 0; z-index: 3; }
-
   #lobby-bg {
     position: fixed; inset: 0; z-index: 1; pointer-events: none;
     background: repeating-conic-gradient(from 0deg at 50% 55%, #1659c7 0deg 15deg, #1b68e0 15deg 30deg);
@@ -19,7 +18,6 @@
     background: radial-gradient(circle at 50% 55%, transparent 25%, rgba(6, 24, 68, 0.78) 100%);
   }
   @keyframes spinBg { from { transform: scale(1.6) rotate(0deg); } to { transform: scale(1.6) rotate(360deg); } }
-
   #lobby-ui { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
   .btn-bs {
     pointer-events: auto; cursor: pointer; border: 3px solid #000; border-radius: 12px;
@@ -27,107 +25,70 @@
     box-shadow: 0 4px 0 #000; transition: transform 0.1s; display: flex; align-items: center; justify-content: center; gap: 6px;
   }
   .btn-bs:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
-
   #top-left { position: absolute; top: 14px; left: 14px; display: flex; gap: 10px; }
   .pill-card {
     pointer-events: auto; cursor: pointer; background: rgba(12, 32, 74, 0.92); border: 3px solid #000;
     border-radius: 12px; padding: 6px 12px; box-shadow: 0 4px 0 #000; display: flex; align-items: center; gap: 8px;
   }
   .avatar-box { width: 34px; height: 34px; border-radius: 8px; background: #ffbe0b; border: 2px solid #000; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-
   #top-right { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
   .res-pill { background: rgba(0,0,0,0.75); border: 2px solid #000; border-radius: 20px; padding: 5px 12px; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 5px; }
-
   #left-col { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; }
   .side-btn { width: 88px; height: 68px; flex-direction: column; font-size: 11px; color: #fff; }
   .btn-shop { background: linear-gradient(#ff4d6d, #c9184a); }
   .btn-brawlers { background: linear-gradient(#3a86ff, #1d4ed8); }
   .btn-starr { background: linear-gradient(#4cc9f0, #0077b6); }
-
   #right-col { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; }
   .btn-friends { background: linear-gradient(#38b000, #007200); position: relative; }
   .btn-club { background: linear-gradient(#f77f00, #d62828); }
   .btn-quests { background: linear-gradient(#9b5de5, #5a189a); }
   .notif-dot { position: absolute; top: -6px; right: -6px; background: #ff0055; border: 2px solid #000; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; display: none; align-items: center; justify-content: center; }
-
   #bottom-left { position: absolute; bottom: 16px; left: 14px; display: flex; gap: 10px; align-items: flex-end; }
   .btn-pass { width: 135px; height: 64px; background: linear-gradient(#ffbe0b, #fb5607); color: #fff; font-size: 13px; flex-direction: column; }
   .btn-drop { width: 130px; height: 64px; background: linear-gradient(#ffd166, #f4a261); color: #fff; font-size: 12px; flex-direction: column; }
   .drop-ready { animation: pulseGold 1s infinite; background: linear-gradient(#ffe600, #ff8800) !important; }
   @keyframes pulseGold { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-
   #bottom-right { position: absolute; bottom: 16px; right: 14px; display: flex; gap: 10px; align-items: flex-end; }
   .btn-mode { height: 64px; padding: 0 14px; background: linear-gradient(#2ec4b6, #011627); color: #fff; font-size: 12px; flex-direction: column; }
   .btn-play { width: 145px; height: 68px; background: linear-gradient(#ffe600, #ffaa00); color: #fff; font-size: 22px; letter-spacing: 1px; }
-
   #team-bubbles { position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: center; align-items: center; gap: 130px; padding-bottom: 220px; }
   .pin-bubble { background: #fff; color: #000; border: 3px solid #000; border-radius: 16px; padding: 6px 12px; font-weight: 900; font-size: 16px; opacity: 0; transition: opacity 0.25s, transform 0.25s; transform: translateY(10px); box-shadow: 0 4px 0 #000; }
   .pin-bubble.show { opacity: 1; transform: translateY(0); }
-
-  #online-toast {
-    position: fixed; top: -70px; left: 50%; transform: translateX(-50%); z-index: 60;
-    background: #16a34a; border: 3px solid #000; border-radius: 12px; padding: 10px 18px;
-    font-weight: 800; box-shadow: 0 4px 0 #000; transition: top 0.35s;
-  }
+  #online-toast { position: fixed; top: -70px; left: 50%; transform: translateX(-50%); z-index: 60; background: #16a34a; border: 3px solid #000; border-radius: 12px; padding: 10px 18px; font-weight: 800; box-shadow: 0 4px 0 #000; transition: top 0.35s; }
   #online-toast.show { top: 16px; }
-
-  #modal-overlay {
-    position: fixed; inset: 0; z-index: 40; background: rgba(7, 19, 48, 0.94);
-    display: none; flex-direction: column; padding: 18px;
-  }
+  #modal-overlay { position: fixed; inset: 0; z-index: 40; background: rgba(7, 19, 48, 0.95); display: none; flex-direction: column; padding: 18px; }
   #modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 3px solid rgba(255,255,255,0.15); padding-bottom: 10px; }
   #modal-title { font-size: 24px; font-weight: 900; text-transform: uppercase; color: #ffbe0b; text-shadow: 0 2px 0 #000; }
   #modal-close { width: 44px; height: 44px; background: #ef233c; color: #fff; font-size: 22px; }
   #modal-body { flex: 1; overflow-y: auto; padding-right: 4px; }
-
+  .bs-input { width: 100%; padding: 12px; border-radius: 10px; border: 3px solid #000; font-size: 16px; font-weight: 800; color: #000; background: #fff; user-select: text; -webkit-user-select: text; }
   .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
-  .brawler-card {
-    background: #1e3a8a; border: 3px solid #000; border-radius: 12px; padding: 10px;
-    display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
-  }
+  .brawler-card { background: #1e3a8a; border: 3px solid #000; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; text-align: center; }
   .brawler-card.locked { opacity: 0.5; filter: grayscale(0.7); }
   .brawler-card.selected { border-color: #ffe600; box-shadow: 0 0 12px #ffe600; }
   .badge-rarity { font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: #000; }
-
-  #reward-overlay {
-    position: fixed; inset: 0; z-index: 50; background: radial-gradient(circle, #3b82f6 0%, #090d16 100%);
-    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center;
-  }
+  #reward-overlay { position: fixed; inset: 0; z-index: 50; background: radial-gradient(circle, #3b82f6 0%, #090d16 100%); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; }
   #starr-icon { font-size: 110px; cursor: pointer; transition: transform 0.2s; filter: drop-shadow(0 0 25px #ffe600); }
   .spin-star { animation: starSpin 0.45s ease-out; }
   @keyframes starSpin { 0% { transform: scale(0.7) rotate(0deg); } 50% { transform: scale(1.35) rotate(180deg); } 100% { transform: scale(1) rotate(360deg); } }
-
   #game-ui { position: fixed; inset: 0; z-index: 20; display: none; pointer-events: none; }
   #hud-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; }
   .hud-box { background: rgba(0,0,0,0.7); border: 2px solid #000; border-radius: 10px; padding: 6px 12px; font-weight: 800; }
   #btn-quit { pointer-events: auto; background: #ef233c; color: #fff; padding: 8px 14px; font-size: 13px; }
-
-  #crosshair {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 22px; height: 22px; border: 3px solid rgba(255,255,255,0.85); border-radius: 50%;
-  }
+  #crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 22px; height: 22px; border: 3px solid rgba(255,255,255,0.85); border-radius: 50%; }
   #crosshair::after { content: ''; position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; background: #ffe600; transform: translate(-50%,-50%); border-radius: 50%; }
-
   #bars-bottom { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: 220px; }
   .bar-wrap { width: 100%; height: 16px; background: #111; border: 2px solid #000; border-radius: 8px; overflow: hidden; }
   #hp-fill { height: 100%; width: 100%; background: #22c55e; transition: width 0.1s; }
   #ammo-row { display: flex; gap: 4px; width: 100%; }
   .ammo-slot { flex: 1; height: 10px; background: #222; border: 2px solid #000; border-radius: 5px; overflow: hidden; }
   .ammo-fill { height: 100%; width: 100%; background: #f97316; }
-
   #joy-zone { position: absolute; bottom: 24px; left: 24px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.35); pointer-events: auto; touch-action: none; }
   #joy-knob { position: absolute; top: 38px; left: 38px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.85); }
-
   #action-btns { position: absolute; bottom: 24px; right: 24px; display: flex; gap: 14px; align-items: flex-end; pointer-events: auto; }
-  #btn-super {
-    width: 74px; height: 74px; border-radius: 50%; background: #475569; border: 4px solid #000;
-    color: #fff; font-weight: 900; font-size: 13px; box-shadow: 0 4px 0 #000; cursor: pointer;
-  }
+  #btn-super { width: 74px; height: 74px; border-radius: 50%; background: #475569; border: 4px solid #000; color: #fff; font-weight: 900; font-size: 13px; box-shadow: 0 4px 0 #000; cursor: pointer; }
   #btn-super.ready { background: radial-gradient(#ffe600, #f59e0b); color: #000; animation: pulseGold 0.8s infinite; }
-  #btn-attack {
-    width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(#ef4444, #b91c1c); border: 4px solid #000;
-    color: #fff; font-weight: 900; font-size: 14px; box-shadow: 0 4px 0 #000; cursor: pointer;
-  }
+  #btn-attack { width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(#ef4444, #b91c1c); border: 4px solid #000; color: #fff; font-weight: 900; font-size: 14px; box-shadow: 0 4px 0 #000; cursor: pointer; }
   #help-hint { position: absolute; top: 54px; left: 50%; transform: translateX(-50%); font-size: 11px; background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 8px; white-space: nowrap; }
 </style>
 </head>
@@ -140,729 +101,394 @@
 <div id="lobby-ui">
   <div id="team-bubbles">
     <div class="pin-bubble" id="bubble-ally1">👍</div>
+    <div class="pin-bubble" id="bubble-me">😎</div>
+    <div class="pin-bubble" id="bubble-ally2">🔥</div>
+  </div>
 
-😎
-🔥
-👑
+  <div id="top-left">
+    <div class="pill-card" onclick="openModal('profil')">
+      <div class="avatar-box">👑</div>
+      <div>
+        <div id="ui-player-name" style="font-weight:900;font-size:14px;color:#ffe600;">Joueur</div>
+        <div id="ui-player-tag" style="font-size:11px;color:#cbd5e1;">#BS3D01</div>
+      </div>
+    </div>
+    <div class="pill-card" onclick="openModal('trophees')">
+      <span style="font-size:20px;">🏆</span>
+      <div>
+        <div style="font-size:10px;color:#cbd5e1;">TROPHÉES</div>
+        <div id="ui-trophies" style="font-weight:900;color:#ffbe0b;">0</div>
+      </div>
+    </div>
+  </div>
 
-Joueur
-#BS3D01
+  <div id="top-right">
+    <div class="res-pill">✨ <span id="ui-blings">500</span></div>
+    <div class="res-pill">🪙 <span id="ui-coins">1000</span></div>
+    <div class="res-pill">💎 <span id="ui-gems">50</span></div>
+  </div>
 
+  <div id="left-col">
+    <button class="btn-bs side-btn btn-shop" onclick="openModal('boutique')">🛒<span>Boutique</span></button>
+    <button class="btn-bs side-btn btn-brawlers" onclick="openModal('brawlers')">🥊<span>Brawlers</span><small id="ui-unlocked-count">5/50</small></button>
+    <button class="btn-bs side-btn btn-starr" onclick="openModal('routestarr')">🌟<span>Route Starr</span></button>
+  </div>
 
+  <div id="right-col">
+    <button class="btn-bs side-btn btn-friends" onclick="openModal('amis')">
+      👥<span>Amis</span>
+      <div class="notif-dot" id="friend-notif">!</div>
+    </button>
+    <button class="btn-bs side-btn btn-club" onclick="openModal('club')">🛡️<span>Club</span></button>
+    <button class="btn-bs side-btn btn-quests" onclick="openModal('quetes')">📜<span>Quêtes</span></button>
+    <button class="btn-bs side-btn" style="background:linear-gradient(#06d6a0,#118ab2);" onclick="openModal('chat')">💬<span>Pins</span></button>
+  </div>
 
-🏆
+  <div id="bottom-left">
+    <button class="btn-bs btn-pass" onclick="openModal('brawlpass')">🎫 Brawl Pass<small id="ui-pass-tier">Palier 1</small></button>
+    <button class="btn-bs btn-drop" id="btn-starr-drop" onclick="handleStarrDropClick()">⭐ Prix Starr<small id="ui-drop-prog">0 / 5 Victoires</small></button>
+  </div>
 
-TROPHÉES
-0
+  <div id="bottom-right">
+    <button class="btn-bs btn-mode" onclick="cycleMode()">
+      <span id="ui-mode-name">SOLO • DÉSERT</span>
+      <small style="color:#ffe600;">Changer mode/carte</small>
+    </button>
+    <button class="btn-bs btn-play" onclick="startMatch()">JOUER</button>
+  </div>
+</div>
 
+<div id="modal-overlay">
+  <div id="modal-header">
+    <div id="modal-title">TITRE</div>
+    <button class="btn-bs" id="modal-close" onclick="closeModal()">✕</button>
+  </div>
+  <div id="modal-body"></div>
+</div>
 
-✨ 500
-🪙 1000
-💎 50
-🛒Boutique
-🥊Brawlers5/50
-🌟Route Starr
-👥Amis
-!
+<div id="reward-overlay">
+  <div id="reward-rarity" style="font-size:28px;font-weight:900;text-transform:uppercase;text-shadow:0 3px 0 #000;">RARE</div>
+  <div id="starr-icon" onclick="tapStarrDrop()">⭐</div>
+  <div id="reward-text" style="font-size:20px;font-weight:800;">Appuie sur l'étoile pour l'améliorer !</div>
+  <button class="btn-bs btn-play" id="reward-claim-btn" style="display:none;" onclick="closeReward()">RÉCUPÉRER</button>
+</div>
 
-🛡️Club
-📜Quêtes
-💬Pins
-🎫 Brawl PassPalier 1
-⭐ Prix Starr0 / 5 Victoires
-SOLO • DÉSERT
-Changer mode/carte
+<div id="game-ui">
+  <div id="hud-top">
+    <div class="hud-box" id="hud-score">Alliés: 1 | Ennemis: 3</div>
+    <div class="hud-box" id="hud-brawler">Shelly</div>
+    <button class="btn-bs" id="btn-quit" onclick="endMatch(false)">QUITTER</button>
+  </div>
+  <div id="help-hint">PC: ZQSD bouger • Clic gauche glisser caméra • Clic droit tirer • Espace Super | Mobile: Joysticks</div>
+  <div id="crosshair"></div>
 
-JOUER
+  <div id="bars-bottom">
+    <div class="bar-wrap"><div id="hp-fill"></div></div>
+    <div id="ammo-row">
+      <div class="ammo-slot"><div class="ammo-fill" id="ammo-0"></div></div>
+      <div class="ammo-slot"><div class="ammo-fill" id="ammo-1"></div></div>
+      <div class="ammo-slot"><div class="ammo-fill" id="ammo-2"></div></div>
+    </div>
+  </div>
 
-TITRE
-✕
-
-
-RARE
-⭐
-Appuie sur l'étoile pour l'améliorer !
-RÉCUPÉRER
-Alliés: 1 | Ennemis: 3
-Shelly
-QUITTER
-
-PC: ZQSD bouger • Clic gauche glisser caméra • Clic droit tirer • Espace Super | Mobile: Joysticks
-SUPER
-TIR
-
+  <div id="joy-zone"><div id="joy-knob"></div></div>
+  <div id="action-btns">
+    <button id="btn-super" onclick="useSuper()">SUPER</button>
+    <button id="btn-attack" onpointerdown="fireMain()">TIR</button>
+  </div>
+</div>
+<script src="https://cloudflare.com"></script>
+<script>
 const ARCHETYPES = [
-{ name: "Shelly", rarity: "Départ", color: 0x9b5de5, hp: 3800, dmg: 450, range: 18, spread: 5, type: "shotgun", superType: "megaShot", desc: "Fusil à chevrotine & Super dévastateur" },
-{ name: "Nita", rarity: "Rare", color: 0xef4444, hp: 4000, dmg: 960, range: 20, spread: 1, type: "wave", superType: "summon", desc: "Onde de choc & Invocation d'ours allié" },
-{ name: "Colt", rarity: "Rare", color: 0x3b82f6, hp: 2800, dmg: 360, range: 28, spread: 1, type: "burst", superType: "pierce", desc: "Rafale rapide & Super perforant longue portée" },
-{ name: "Bull", rarity: "Rare", color: 0x1e293b, hp: 5200, dmg: 500, range: 14, spread: 5, type: "shotgun", superType: "dash", desc: "Charge bulldozer qui traverse l'arène" },
-{ name: "Jessie", rarity: "Rare", color: 0xf97316, hp: 3200, dmg: 1060, range: 25, spread: 1, type: "bounce", superType: "turret", desc: "Orbe rebondissant & Tourelle automatique" },
-{ name: "Brock", rarity: "Rare", color: 0x0284c7, hp: 2800, dmg: 1160, range: 32, spread: 1, type: "rocket", superType: "barrage", desc: "Roquettes explosives & Pluie de missiles" },
-{ name: "Dynamike", rarity: "Super Rare", color: 0xdc2626, hp: 2800, dmg: 800, range: 22, spread: 2, type: "lob", superType: "megaBomb", desc: "Bâtons de dynamite par-dessus les murs" },
-{ name: "Bo", rarity: "Épique", color: 0x15803d, hp: 3600, dmg: 640, range: 26, spread: 3, type: "burst", superType: "mines", desc: "Flèches explosives & Pièges" },
-{ name: "Tick", rarity: "Super Rare", color: 0x475569, hp: 2200, dmg: 680, range: 26, spread: 3, type: "lob", superType: "summon", desc: "Mines à fragmentation & Tête chercheuse" },
-{ name: "El Costo", rarity: "Rare", color: 0x2563eb, hp: 6000, dmg: 420, range: 10, spread: 3, type: "melee", superType: "jump", desc: "Coups de poing rapides & Saut par-dessus les murs" },
-{ name: "Barley", rarity: "Rare", color: 0xca8a04, hp: 2400, dmg: 760, range: 22, spread: 1, type: "lob", superType: "barrage", desc: "Bouteilles acides & Déluge enflammé" },
-{ name: "Poco", rarity: "Rare", color: 0xfacc15, hp: 4000, dmg: 800, range: 20, spread: 3, type: "wave", superType: "heal", desc: "Ondes musicales & Super soin de zone" },
-{ name: "Rosa", rarity: "Rare", color: 0x16a34a, hp: 5400, dmg: 480, range: 10, spread: 3, type: "melee", superType: "shield", desc: "Gants de boxe & Bouclier végétal 70%" },
-{ name: "Rico", rarity: "Super Rare", color: 0x06b6d4, hp: 2800, dmg: 350, range: 28, spread: 1, type: "ricochet", superType: "pierce", desc: "Balles qui rebondissent sur tous les murs" },
-{ name: "Darryl", rarity: "Super Rare", color: 0xb45309, hp: 5000, dmg: 480, range: 13, spread: 4, type: "shotgun", superType: "dash", desc: "Double canon & Roulade rapide" },
-{ name: "Penny", rarity: "Super Rare", color: 0xec4899, hp: 3400, dmg: 940, range: 24, spread: 1, type: "bounce", superType: "turret", desc: "Sac de pièces & Mortier longue portée" },
-{ name: "Carl", rarity: "Super Rare", color: 0x3b82f6, hp: 4200, dmg: 740, range: 23, spread: 1, type: "boomerang", superType: "dash", desc: "Pioche boomerang & Tourbillon rapide" },
-{ name: "Jacky", rarity: "Super Rare", color: 0xef4444, hp: 5000, dmg: 1200, range: 11, spread: 1, type: "nova", superType: "shield", desc: "Secousse sismique circulaire" },
-{ name: "Gus", rarity: "Super Rare", color: 0x94a3b8, hp: 3200, dmg: 940, range: 25, spread: 1, type: "wave", superType: "shield", desc: "Ballons fantômes & Bouclier protecteur" },
-{ name: "Piper", rarity: "Épique", color: 0xf472b6, hp: 2400, dmg: 1650, range: 35, spread: 1, type: "sniper", superType: "jump", desc: "Tir d'élite longue portée & Saut explosif" },
-{ name: "Pam", rarity: "Épique", color: 0xe11d48, hp: 4800, dmg: 320, range: 21, spread: 5, type: "shotgun", superType: "heal", desc: "Mitrailleuse & Tourelle de soin" },
-{ name: "Frank", rarity: "Épique", color: 0x7c3aed, hp: 6400, dmg: 1300, range: 15, spread: 3, type: "wave", superType: "megaShot", desc: "Coup de marteau sismique" },
-{ name: "Bibi", rarity: "Épique", color: 0x4f46e5, hp: 4400, dmg: 1300, range: 12, spread: 1, type: "melee", superType: "ricochet", desc: "Batte de baseball & Bulle géante rebondissante" },
-{ name: "Bea", rarity: "Épique", color: 0xeab308, hp: 2400, dmg: 1400, range: 30, spread: 1, type: "sniper", superType: "barrage", desc: "Dard surchargé & Essaim d'abeilles" },
-{ name: "Nani", rarity: "Épique", color: 0x6366f1, hp: 2600, dmg: 1500, range: 26, spread: 3, type: "sniper", superType: "megaBomb", desc: "Orbes convergents & Drone Peep" },
-{ name: "Edgar", rarity: "Épique", color: 0x18181b, hp: 3200, dmg: 650, range: 9, spread: 2, type: "melee", superType: "jump", desc: "Écharpe vampirique & Saut éclair" },
-{ name: "Griff", rarity: "Épique", color: 0x10b981, hp: 3400, dmg: 340, range: 21, spread: 4, type: "shotgun", superType: "boomerang", desc: "Jet de pièces & Billets tranchants" },
-{ name: "Grom", rarity: "Épique", color: 0x2563eb, hp: 3000, dmg: 1100, range: 25, spread: 1, type: "lob", superType: "megaBomb", desc: "Talkie-walkie explosif en croix" },
-{ name: "Bonnie", rarity: "Épique", color: 0xec4899, hp: 4600, dmg: 1120, range: 26, spread: 1, type: "sniper", superType: "jump", desc: "Canon Clyde & Éjection kamikaze" },
-{ name: "Gale", rarity: "Épique", color: 0x38bdf8, hp: 3600, dmg: 420, range: 23, spread: 4, type: "wave", superType: "megaShot", desc: "Boules de neige & Bourrasque repoussante" },
-{ name: "Colette", rarity: "Épique", color: 0xf43f5e, hp: 3400, dmg: 1100, range: 26, spread: 1, type: "sniper", superType: "dash", desc: "Baiser fiscal & Ruée aller-retour" },
-{ name: "Belle", rarity: "Épique", color: 0xd97706, hp: 2600, dmg: 1150, range: 32, spread: 1, type: "bounce", superType: "sniper", desc: "Fusil électrique ricochet" },
-{ name: "Ash", rarity: "Épique", color: 0x64748b, hp: 5400, dmg: 1250, range: 13, spread: 1, type: "wave", superType: "summon", desc: "Onde de rage & Robots nettoyeurs" },
-{ name: "Lola", rarity: "Épique", color: 0xa855f7, hp: 3800, dmg: 340, range: 24, spread: 3, type: "burst", superType: "summon", desc: "Étole laser & Double ego" },
-{ name: "Sam", rarity: "Épique", color: 0xb91c1c, hp: 5200, dmg: 850, range: 10, spread: 2, type: "melee", superType: "dash", desc: "Poings américains propulsés" },
-{ name: "Mandy", rarity: "Épique", color: 0xf472b6, hp: 2800, dmg: 1300, range: 36, spread: 1, type: "sniper", superType: "pierce", desc: "Distributeur de bonbons & Rayon sucré" },
-{ name: "Maisie", rarity: "Épique", color: 0xf59e0b, hp: 3600, dmg: 1280, range: 26, spread: 1, type: "sniper", superType: "nova", desc: "Bras canon & Onde de choc" },
-{ name: "Hank", rarity: "Épique", color: 0x0ea5e9, hp: 5400, dmg: 1350, range: 14, spread: 1, type: "nova", superType: "barrage", desc: "Bulle sous pression & Torpilles" },
-{ name: "Mortis", rarity: "Mythique", color: 0x6d28d9, hp: 3800, dmg: 1050, range: 11, spread: 1, type: "dashAttack", superType: "heal", desc: "Dash pelle à chaque attaque & Nuée de chauves-souris" },
-{ name: "Tara", rarity: "Mythique", color: 0xc026d3, hp: 3400, dmg: 520, range: 22, spread: 3, type: "pierce", superType: "megaBomb", desc: "Cartes perforantes & Trou noir" },
-{ name: "D'jinn", rarity: "Mythique", color: 0x9333ea, hp: 3600, dmg: 1000, range: 25, spread: 1, type: "wave", superType: "sniper", desc: "Fumée magique & Main grappin" },
-{ name: "Max", rarity: "Mythique", color: 0xef4444, hp: 3400, dmg: 380, range: 23, spread: 2, type: "burst", superType: "dash", desc: "Blaster rapide & Boost de vitesse" },
-{ name: "Monsieur M.", rarity: "Mythique", color: 0x0284c7, hp: 3200, dmg: 850, range: 24, spread: 1, type: "lob", superType: "turret", desc: "Valises rebondissantes & Base de grooms" },
-{ name: "Byron", rarity: "Mythique", color: 0x10b981, hp: 2400, dmg: 1150, range: 30, spread: 1, type: "sniper", superType: "heal", desc: "Fléchettes venimeuses & Potion soin/poison" },
-{ name: "Spike", rarity: "Légendaire", color: 0x22c55e, hp: 2400, dmg: 820, range: 24, spread: 5, type: "nova", superType: "barrage", desc: "Cactus à épines & Champ d'épines" },
-{ name: "Corbac", rarity: "Légendaire", color: 0x0f172a, hp: 2400, dmg: 480, range: 26, spread: 3, type: "burst", superType: "jump", desc: "Dagues empoisonnées & Envol d'acier" },
-{ name: "Léon", rarity: "Légendaire", color: 0x16a34a, hp: 3200, dmg: 540, range: 24, spread: 4, type: "burst", superType: "invis", desc: "Lames tournoyantes & Bombe fumigène invisible" },
-{ name: "Sandy", rarity: "Légendaire", color: 0xeab308, hp: 3800, dmg: 920, range: 17, spread: 3, type: "wave", superType: "invis", desc: "Tempête de sable & Camouflage" },
-{ name: "Ambre", rarity: "Légendaire", color: 0xf97316, hp: 3200, dmg: 420, range: 22, spread: 2, type: "burst", superType: "barrage", desc: "Lance-flammes continu & Flaque d'huile" },
-{ name: "Surge", rarity: "Légendaire", color: 0xef4444, hp: 3000, dmg: 1180, range: 24, spread: 1, type: "bounce", superType: "jump", desc: "Jus énergétique & Saut d'amélioration" }
+  { name: "Shelly", rarity: "Départ", color: 0x9b5de5, hp: 3800, dmg: 450, range: 18, spread: 5, type: "shotgun", superType: "megaShot", desc: "Fusil à chevrotine & Super dévastateur" },
+  { name: "Nita", rarity: "Rare", color: 0xef4444, hp: 4000, dmg: 960, range: 20, spread: 1, type: "wave", superType: "summon", desc: "Onde de choc & Invocation d'ours allié" },
+  { name: "Colt", rarity: "Rare", color: 0x3b82f6, hp: 2800, dmg: 360, range: 28, spread: 1, type: "burst", superType: "pierce", desc: "Rafale rapide & Super perforant longue portée" },
+  { name: "Bull", rarity: "Rare", color: 0x1e293b, hp: 5200, dmg: 500, range: 14, spread: 5, type: "shotgun", superType: "dash", desc: "Charge bulldozer qui traverse l'arène" },
+  { name: "Jessie", rarity: "Rare", color: 0xf97316, hp: 3200, dmg: 1060, range: 25, spread: 1, type: "bounce", superType: "turret", desc: "Orbe rebondissant & Tourelle automatique" },
+  { name: "Brock", rarity: "Rare", color: 0x0284c7, hp: 2800, dmg: 1160, range: 32, spread: 1, type: "rocket", superType: "barrage", desc: "Roquettes explosives & Pluie de missiles" },
+  { name: "Dynamike", rarity: "Super Rare", color: 0xdc2626, hp: 2800, dmg: 800, range: 22, spread: 2, type: "lob", superType: "megaBomb", desc: "Bâtons de dynamite par-dessus les murs" },
+  { name: "Bo", rarity: "Épique", color: 0x15803d, hp: 3600, dmg: 640, range: 26, spread: 3, type: "burst", superType: "mines", desc: "Flèches explosives & Pièges" },
+  { name: "Tick", rarity: "Super Rare", color: 0x475569, hp: 2200, dmg: 680, range: 26, spread: 3, type: "lob", superType: "summon", desc: "Mines à fragmentation & Tête chercheuse" },
+  { name: "El Costo", rarity: "Rare", color: 0x2563eb, hp: 6000, dmg: 420, range: 10, spread: 3, type: "melee", superType: "jump", desc: "Coups de poing rapides & Saut par-dessus les murs" },
+  { name: "Barley", rarity: "Rare", color: 0xca8a04, hp: 2400, dmg: 760, range: 22, spread: 1, type: "lob", superType: "barrage", desc: "Bouteilles acides & Déluge enflammé" },
+  { name: "Poco", rarity: "Rare", color: 0xfacc15, hp: 4000, dmg: 800, range: 20, spread: 3, type: "wave", superType: "heal", desc: "Ondes musicales & Super soin de zone" },
+  { name: "Rosa", rarity: "Rare", color: 0x16a34a, hp: 5400, dmg: 480, range: 10, spread: 3, type: "melee", superType: "shield", desc: "Gants de boxe & Bouclier végétal 70%" },
+  { name: "Rico", rarity: "Super Rare", color: 0x06b6d4, hp: 2800, dmg: 350, range: 28, spread: 1, type: "ricochet", superType: "pierce", desc: "Balles qui rebondissent sur tous les murs" },
+  { name: "Darryl", rarity: "Super Rare", color: 0xb45309, hp: 5000, dmg: 480, range: 13, spread: 4, type: "shotgun", superType: "dash", desc: "Double canon & Roulade rapide" },
+  { name: "Penny", rarity: "Super Rare", color: 0xec4899, hp: 3400, dmg: 940, range: 24, spread: 1, type: "bounce", superType: "turret", desc: "Sac de pièces & Mortier longue portée" },
+  { name: "Carl", rarity: "Super Rare", color: 0x3b82f6, hp: 4200, dmg: 740, range: 23, spread: 1, type: "boomerang", superType: "dash", desc: "Pioche boomerang & Tourbillon rapide" },
+  { name: "Jacky", rarity: "Super Rare", color: 0xef4444, hp: 5000, dmg: 1200, range: 11, spread: 1, type: "nova", superType: "shield", desc: "Secousse sismique circulaire" },
+  { name: "Gus", rarity: "Super Rare", color: 0x94a3b8, hp: 3200, dmg: 940, range: 25, spread: 1, type: "wave", superType: "shield", desc: "Ballons fantômes & Bouclier protecteur" },
+  { name: "Piper", rarity: "Épique", color: 0xf472b6, hp: 2400, dmg: 1650, range: 35, spread: 1, type: "sniper", superType: "jump", desc: "Tir d'élite longue portée & Saut explosif" },
+  { name: "Pam", rarity: "Épique", color: 0xe11d48, hp: 4800, dmg: 320, range: 21, spread: 5, type: "shotgun", superType: "heal", desc: "Mitrailleuse & Tourelle de soin" },
+  { name: "Frank", rarity: "Épique", color: 0x7c3aed, hp: 6400, dmg: 1300, range: 15, spread: 3, type: "wave", superType: "megaShot", desc: "Coup de marteau sismique" },
+  { name: "Bibi", rarity: "Épique", color: 0x4f46e5, hp: 4400, dmg: 1300, range: 12, spread: 1, type: "melee", superType: "ricochet", desc: "Batte de baseball & Bulle géante rebondissante" },
+  { name: "Bea", rarity: "Épique", color: 0xeab308, hp: 2400, dmg: 1400, range: 30, spread: 1, type: "sniper", superType: "barrage", desc: "Dard surchargé & Essaim d'abeilles" },
+  { name: "Nani", rarity: "Épique", color: 0x6366f1, hp: 2600, dmg: 1500, range: 26, spread: 3, type: "sniper", superType: "megaBomb", desc: "Orbes convergents & Drone Peep" },
+  { name: "Edgar", rarity: "Épique", color: 0x18181b, hp: 3200, dmg: 650, range: 9, spread: 2, type: "melee", superType: "jump", desc: "Écharpe vampirique & Saut éclair" },
+  { name: "Griff", rarity: "Épique", color: 0x10b981, hp: 3400, dmg: 340, range: 21, spread: 4, type: "shotgun", superType: "boomerang", desc: "Jet de pièces & Billets tranchants" },
+  { name: "Grom", rarity: "Épique", color: 0x2563eb, hp: 3000, dmg: 1100, range: 25, spread: 1, type: "lob", superType: "megaBomb", desc: "Talkie-walkie explosif en croix" },
+  { name: "Bonnie", rarity: "Épique", color: 0xec4899, hp: 4600, dmg: 1120, range: 26, spread: 1, type: "sniper", superType: "jump", desc: "Canon Clyde & Éjection kamikaze" },
+  { name: "Gale", rarity: "Épique", color: 0x38bdf8, hp: 3600, dmg: 420, range: 23, spread: 4, type: "wave", superType: "megaShot", desc: "Boules de neige & Bourrasque repoussante" },
+  { name: "Colette", rarity: "Épique", color: 0xf43f5e, hp: 3400, dmg: 1100, range: 26, spread: 1, type: "sniper", superType: "dash", desc: "Baiser fiscal & Ruée aller-retour" },
+  { name: "Belle", rarity: "Épique", color: 0xd97706, hp: 2600, dmg: 1150, range: 32, spread: 1, type: "bounce", superType: "sniper", desc: "Fusil électrique ricochet" },
+  { name: "Ash", rarity: "Épique", color: 0x64748b, hp: 5400, dmg: 1250, range: 13, spread: 1, type: "wave", superType: "summon", desc: "Onde de rage & Robots nettoyeurs" },
+  { name: "Lola", rarity: "Épique", color: 0xa855f7, hp: 3800, dmg: 340, range: 24, spread: 3, type: "burst", superType: "summon", desc: "Étole laser & Double ego" },
+  { name: "Sam", rarity: "Épique", color: 0xb91c1c, hp: 5200, dmg: 850, range: 10, spread: 2, type: "melee", superType: "dash", desc: "Poings américains propulsés" },
+  { name: "Mandy", rarity: "Épique", color: 0xf472b6, hp: 2800, dmg: 1300, range: 36, spread: 1, type: "sniper", superType: "pierce", desc: "Distributeur de bonbons & Rayon sucré" },
+  { name: "Maisie", rarity: "Épique", color: 0xf59e0b, hp: 3600, dmg: 1280, range: 26, spread: 1, type: "sniper", superType: "nova", desc: "Bras canon & Onde de choc" },
+  { name: "Hank", rarity: "Épique", color: 0x0ea5e9, hp: 5400, dmg: 1350, range: 14, spread: 1, type: "nova", superType: "barrage", desc: "Bulle sous pression & Torpilles" },
+  { name: "Mortis", rarity: "Mythique", color: 0x6d28d9, hp: 3800, dmg: 1050, range: 11, spread: 1, type: "dashAttack", superType: "heal", desc: "Dash pelle à chaque attaque & Nuée de chauves-souris" },
+  { name: "Tara", rarity: "Mythique", color: 0xc026d3, hp: 3400, dmg: 520, range: 22, spread: 3, type: "pierce", superType: "megaBomb", desc: "Cartes perforantes & Trou noir" },
+  { name: "D'jinn", rarity: "Mythique", color: 0x9333ea, hp: 3600, dmg: 1000, range: 25, spread: 1, type: "wave", superType: "sniper", desc: "Fumée magique & Main grappin" },
+  { name: "Max", rarity: "Mythique", color: 0xef4444, hp: 3400, dmg: 380, range: 23, spread: 2, type: "burst", superType: "dash", desc: "Blaster rapide & Boost de vitesse" },
+  { name: "Monsieur M.", rarity: "Mythique", color: 0x0284c7, hp: 3200, dmg: 850, range: 24, spread: 1, type: "lob", superType: "turret", desc: "Valises rebondissantes & Base de grooms" },
+  { name: "Byron", rarity: "Mythique", color: 0x10b981, hp: 2400, dmg: 1150, range: 30, spread: 1, type: "sniper", superType: "heal", desc: "Fléchettes venimeuses & Potion soin/poison" },
+  { name: "Spike", rarity: "Légendaire", color: 0x22c55e, hp: 2400, dmg: 820, range: 24, spread: 5, type: "nova", superType: "barrage", desc: "Cactus à épines & Champ d'épines" },
+  { name: "Corbac", rarity: "Légendaire", color: 0x0f172a, hp: 2400, dmg: 480, range: 26, spread: 3, type: "burst", superType: "jump", desc: "Dagues empoisonnées & Envol d'acier" },
+  { name: "Léon", rarity: "Légendaire", color: 0x16a34a, hp: 3200, dmg: 540, range: 24, spread: 4, type: "burst", superType: "invis", desc: "Lames tournoyantes & Bombe fumigène invisible" },
+  { name: "Sandy", rarity: "Légendaire", color: 0xeab308, hp: 3800, dmg: 920, range: 17, spread: 3, type: "wave", superType: "invis", desc: "Tempête de sable & Camouflage" },
+  { name: "Ambre", rarity: "Légendaire", color: 0xf97316, hp: 3200, dmg: 420, range: 22, spread: 2, type: "burst", superType: "barrage", desc: "Lance-flammes continu & Flaque d'huile" },
+  { name: "Surge", rarity: "Légendaire", color: 0xef4444, hp: 3000, dmg: 1180, range: 24, spread: 1, type: "bounce", superType: "jump", desc: "Jus énergétique & Saut d'amélioration" }
 ];
 const state = {
-name: "BrawlerPro",
-tag: "#BS" + Math.floor(1000 + Math.random()*9000),
-nameColor: "#ffe600",
-trophies: 120,
-coins: 1250,
-blings: 600,
-gems: 80,
-winsForDrop: 0,
-dropsAvailable: 1,
-selectedBrawler: 0,
-unlocked:,
-modeIdx: 0,
-modes: [
-{ name: "SOLO • DÉSERT", allies: 0, enemies: 3, ground: 0xd97706, wall: 0x92400e },
-{ name: "DUO • MINE DE GEMMES", allies: 1, enemies: 2, ground: 0x4c1d95, wall: 0x6d28d9 },
-{ name: "3V3 • STADE BRAWL", allies: 2, enemies: 3, ground: 0x15803d, wall: 0x166534 },
-{ name: "SOLO • TEMPLE", allies: 0, enemies: 4, ground: 0x0f766e, wall: 0x115e59 }
-],
-friends: [
-{ name: "LéonKing", tag: "#LK88", online: true, inParty: false, brawler: 46 },
-{ name: "MortisDash", tag: "#MD12", online: false, inParty: false, brawler: 38 },
-{ name: "ShellyStar", tag: "#SS01", online: true, inParty: false, brawler: 0 }
-],
-quests: [
-{ title: "Gagner 3 parties", prog: 1, max: 3, reward: 250 },
-{ title: "Éliminer 10 ennemis", prog: 4, max: 10, reward: 300 }
-]
+  name: "BrawlerPro",
+  tag: "#BS" + Math.floor(1000 + Math.random()*9000),
+  nameColor: "#ffe600",
+  trophies: 120,
+  coins: 1250,
+  blings: 600,
+  gems: 80,
+  winsForDrop: 0,
+  dropsAvailable: 1,
+  selectedBrawler: 0,
+  unlocked:,
+  modeIdx: 0,
+  modes: [
+    { name: "SOLO • DÉSERT", allies: 0, enemies: 3, ground: 0xd97706, wall: 0x92400e },
+    { name: "DUO • MINE DE GEMMES", allies: 1, enemies: 2, ground: 0x4c1d95, wall: 0x6d28d9 },
+    { name: "3V3 • STADE BRAWL", allies: 2, enemies: 3, ground: 0x15803d, wall: 0x166534 },
+    { name: "SOLO • TEMPLE", allies: 0, enemies: 4, ground: 0x0f766e, wall: 0x115e59 }
+  ],
+  friends: [
+    { name: "LéonKing", tag: "#LK88", online: true, inParty: false, brawler: 46 },
+    { name: "MortisDash", tag: "#MD12", online: false, inParty: false, brawler: 38 },
+    { name: "ShellyStar", tag: "#SS01", online: true, inParty: false, brawler: 0 }
+  ],
+  quests: [
+    { title: "Gagner 3 parties", prog: 1, max: 3, reward: 250 },
+    { title: "Éliminer 10 ennemis", prog: 4, max: 10, reward: 300 }
+  ]
 };
+
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 200);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 document.body.prepend(renderer.domElement);
+
 scene.add(new THREE.AmbientLight(0xffffff, 0.8));
 const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
 dirLight.position.set(15, 30, 15);
 scene.add(dirLight);
+
 const lobbyGroup = new THREE.Group();
 const arenaGroup = new THREE.Group();
 scene.add(lobbyGroup);
 scene.add(arenaGroup);
+
 function createBrawlerMesh(bIdx) {
-const b = ARCHETYPES[bIdx] || ARCHETYPES[0];
-const group = new THREE.Group();
-const matBody = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.4 });
-const matSkin = new THREE.MeshStandardMaterial({ color: 0xffdbac, roughness: 0.5 });
-const matDark = new THREE.MeshStandardMaterial({ color: 0x1e293b });
-const torso = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.2, 0.7), matBody);
-torso.position.y = 1.3;
-group.add(torso);
-const head = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.9, 0.9), matSkin);
-head.position.y = 2.4;
-group.add(head);
-const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, 0.35, 12), matBody);
-hat.position.y = 2.95;
-group.add(hat);
-const eyeGeo = new THREE.BoxGeometry(0.16, 0.16, 0.1);
-const eyeL = new THREE.Mesh(eyeGeo, matDark); eyeL.position.set(-0.22, 2.45, 0.45);
-const eyeR = new THREE.Mesh(eyeGeo, matDark); eyeR.position.set(0.22, 2.45, 0.45);
-group.add(eyeL, eyeR);
-const armL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.95, 0.32), matSkin);
-armL.position.set(-0.78, 1.3, 0.1);
-const armR = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.95, 0.32), matSkin);
-armR.position.set(0.78, 1.3, 0.25);
-armR.rotation.x = -0.6;
-const weapon = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 1.1), matDark);
-weapon.position.set(0.78, 1.15, 0.75);
-group.add(armL, armR, weapon);
-const legL = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.75, 0.4), matDark); legL.position.set(-0.3, 0.38, 0);
-const legR = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.75, 0.4), matDark); legR.position.set(0.3, 0.38, 0);
-group.add(legL, legR);
-return group;
+  const b = ARCHETYPES[bIdx] || ARCHETYPES[0];
+  const group = new THREE.Group();
+  const matBody = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.4 });
+  const matSkin = new THREE.MeshStandardMaterial({ color: 0xffdbac, roughness: 0.5 });
+  const matDark = new THREE.MeshStandardMaterial({ color: 0x1e293b });
+
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.2, 0.7), matBody);
+  torso.position.y = 1.3;
+  group.add(torso);
+
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.9, 0.9), matSkin);
+  head.position.y = 2.4;
+  group.add(head);
+
+  const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, 0.35, 12), matBody);
+  hat.position.y = 2.95;
+  group.add(hat);
+
+  const eyeGeo = new THREE.BoxGeometry(0.16, 0.16, 0.1);
+  const eyeL = new THREE.Mesh(eyeGeo, matDark); eyeL.position.set(-0.22, 2.45, 0.45);
+  const eyeR = new THREE.Mesh(eyeGeo, matDark); eyeR.position.set(0.22, 2.45, 0.45);
+  group.add(eyeL, eyeR);
+
+  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.95, 0.32), matSkin);
+  armL.position.set(-0.78, 1.3, 0.1);
+  const armR = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.95, 0.32), matSkin);
+  armR.position.set(0.78, 1.3, 0.25);
+  armR.rotation.x = -0.6;
+  const weapon = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 1.1), matDark);
+  weapon.position.set(0.78, 1.15, 0.75);
+  group.add(armL, armR, weapon);
+
+  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.75, 0.4), matDark); legL.position.set(-0.3, 0.38, 0);
+  const legR = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.75, 0.4), matDark); legR.position.set(0.3, 0.38, 0);
+  group.add(legL, legR);
+
+  return group;
 }
+
 function rebuildLobby3D() {
-while (lobbyGroup.children.length) lobbyGroup.remove(lobbyGroup.children[0]);
-const pad = new THREE.Mesh(
-new THREE.CylinderGeometry(2.6, 3.0, 0.4, 32),
-new THREE.MeshStandardMaterial({ color: 0x1e40af, metalness: 0.3, roughness: 0.4 })
-);
-pad.position.set(0, -0.2, 0);
-lobbyGroup.add(pad);
-const mainChar = createBrawlerMesh(state.selectedBrawler);
-mainChar.position.set(0, 0, 0);
-lobbyGroup.add(mainChar);
-const partyFriends = state.friends.filter(f => f.inParty).slice(0, 2);
-partyFriends.forEach((f, idx) => {
-const allyMesh = createBrawlerMesh(f.brawler);
-allyMesh.position.set(idx === 0 ? -1.85 : 1.85, 0, -0.5);
-allyMesh.scale.set(0.9, 0.9, 0.9);
-lobbyGroup.add(allyMesh);
-});
-camera.position.set(0, 2.05, 6.2);
-camera.rotation.set(0, 0, 0);
+  while (lobbyGroup.children.length) lobbyGroup.remove(lobbyGroup.children[0]);
+
+  const pad = new THREE.Mesh(
+    new THREE.CylinderGeometry(2.6, 3.0, 0.4, 32),
+    new THREE.MeshStandardMaterial({ color: 0x1e40af, metalness: 0.3, roughness: 0.4 })
+  );
+  pad.position.set(0, -0.2, 0);
+  lobbyGroup.add(pad);
+
+  const mainChar = createBrawlerMesh(state.selectedBrawler);
+  mainChar.position.set(0, 0, 0);
+  lobbyGroup.add(mainChar);
+
+  const partyFriends = state.friends.filter(f => f.inParty).slice(0, 2);
+  partyFriends.forEach((f, idx) => {
+    const allyMesh = createBrawlerMesh(f.brawler);
+    allyMesh.position.set(idx === 0 ? -1.85 : 1.85, 0, -0.5);
+    allyMesh.scale.set(0.9, 0.9, 0.9);
+    lobbyGroup.add(allyMesh);
+  });
+
+  camera.position.set(0, 2.05, 6.2);
+  camera.rotation.set(0, 0, 0);
 }
+
 function updateLobbyUI() {
-document.getElementById('ui-player-name').textContent = state.name;
-document.getElementById('ui-player-name').style.color = state.nameColor;
-document.getElementById('ui-player-tag').textContent = state.tag;
-document.getElementById('ui-trophies').textContent = state.trophies;
-document.getElementById('ui-blings').textContent = state.blings;
-document.getElementById('ui-coins').textContent = state.coins;
-document.getElementById('ui-gems').textContent = state.gems;
-document.getElementById('ui-unlocked-count').textContent = ${state.unlocked.length}/50;
-document.getElementById('ui-mode-name').textContent = state.modes[state.modeIdx].name;
-const dropBtn = document.getElementById('btn-starr-drop');
-const dropProg = document.getElementById('ui-drop-prog');
-if (state.dropsAvailable > 0) {
-dropBtn.classList.add('drop-ready');
-dropProg.textContent = OUVRIR (${state.dropsAvailable}) !;
-} else {
-dropBtn.classList.remove('drop-ready');
-dropProg.textContent = ${state.winsForDrop} / 5 Victoires;
+  document.getElementById('ui-player-name').textContent = state.name;
+  document.getElementById('ui-player-name').style.color = state.nameColor;
+  document.getElementById('ui-player-tag').textContent = state.tag;
+  document.getElementById('ui-trophies').textContent = state.trophies;
+  document.getElementById('ui-blings').textContent = state.blings;
+  document.getElementById('ui-coins').textContent = state.coins;
+  document.getElementById('ui-gems').textContent = state.gems;
+  document.getElementById('ui-unlocked-count').textContent = state.unlocked.length + '/50';
+  document.getElementById('ui-mode-name').textContent = state.modes[state.modeIdx].name;
+
+  const dropBtn = document.getElementById('btn-starr-drop');
+  const dropProg = document.getElementById('ui-drop-prog');
+  if (state.dropsAvailable > 0) {
+    dropBtn.classList.add('drop-ready');
+    dropProg.textContent = 'OUVRIR (' + state.dropsAvailable + ') !';
+  } else {
+    dropBtn.classList.remove('drop-ready');
+    dropProg.textContent = state.winsForDrop + ' / 5 Victoires';
+  }
+
+  const onlineCount = state.friends.filter(f => f.online).length;
+  const dot = document.getElementById('friend-notif');
+  dot.style.display = onlineCount > 0 ? 'flex' : 'none';
+  dot.textContent = onlineCount;
+  rebuildLobby3D();
 }
-const onlineCount = state.friends.filter(f => f.online).length;
-const dot = document.getElementById('friend-notif');
-dot.style.display = onlineCount > 0 ? 'flex' : 'none';
-dot.textContent = onlineCount;
-rebuildLobby3D();
-}
+
 function cycleMode() {
-state.modeIdx = (state.modeIdx + 1) % state.modes.length;
-updateLobbyUI();
+  state.modeIdx = (state.modeIdx + 1) % state.modes.length;
+  updateLobbyUI();
 }
+
+function makeEl(tag, css, text) {
+  const el = document.createElement(tag);
+  if (css) el.style.cssText = css;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
 function openModal(type) {
-const overlay = document.getElementById('modal-overlay');
-const title = document.getElementById('modal-title');
-const body = document.getElementById('modal-body');
-overlay.style.display = 'flex';
-if (type === 'brawlers') {
-title.textContent = BRAWLERS (${state.unlocked.length} / 50);
-body.innerHTML = <div class="grid-cards">${ARCHETYPES.map((b, i) => { const isUnlocked = state.unlocked.includes(i); const isSel = state.selectedBrawler === i; return 
-${b.rarity}
+  const overlay = document.getElementById('modal-overlay');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+  overlay.style.display = 'flex';
+  body.innerHTML = '';
 
-${b.name}
-${b.desc}
-${isUnlocked ? (isSel ? 'SÉLECTIONNÉ' : 'Choisir') : '🔒 Prix Starr'}
-; }).join('')}</div>;
-} else if (type === 'profil') {
-title.textContent = "PROFIL JOUEUR";
-body.innerHTML = `
+  if (type === 'brawlers') {
+    title.textContent = 'BRAWLERS (' + state.unlocked.length + ' / 50)';
+    const grid = makeEl('div');
+    grid.className = 'grid-cards';
+    ARCHETYPES.forEach((b, i) => {
+      const isUnlocked = state.unlocked.includes(i);
+      const isSel = state.selectedBrawler === i;
+      const card = makeEl('div');
+      card.className = 'brawler-card' + (isUnlocked ? '' : ' locked') + (isSel ? ' selected' : '');
+      card.onclick = () => selectBrawler(i);
 
+      const rar = makeEl('div', '', b.rarity);
+      rar.className = 'badge-rarity';
+      const dot = makeEl('div', 'width:42px;height:42px;border-radius:50%;border:2px solid #000;background:#' + b.color.toString(16).padStart(6,'0'));
+      const nm = makeEl('div', 'font-weight:900;font-size:14px;', b.name);
+      const ds = makeEl('div', 'font-size:10px;color:#cbd5e1;', b.desc);
+      const st = makeEl('div', 'font-size:11px;font-weight:800;color:#ffe600;', isUnlocked ? (isSel ? 'SÉLECTIONNÉ' : 'Choisir') : '🔒 Prix Starr');
 
-TON IDENTIFIANT EN LIGNE
-${state.name} ${state.tag}
-Modifier ton pseudo :
-Couleur du nom :
-${['#ffe600','#38bdf8','#f43f5e','#4ade80','#c084fc'].map(c =>
-<button onclick="state.nameColor='${c}';updateLobbyUI();openModal('profil');" style="width:36px;height:36px;border-radius:8px;background:${c};border:3px solid #000;cursor:pointer;"></button>
-).join('')}
+      card.append(rar, dot, nm, ds, st);
+      grid.appendChild(card);
+    });
+    body.appendChild(grid);
 
-ENREGISTRER
-; } else if (type === 'amis') { title.textContent = "AMIS & GROUPE"; body.innerHTML = 
+  } else if (type === 'profil') {
+    title.textContent = 'PROFIL JOUEUR';
+    const wrap = makeEl('div', 'max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:14px;');
 
+    const box = makeEl('div', 'background:#1e3a8a;padding:14px;border-radius:12px;border:3px solid #000;');
+    box.append(
+      makeEl('div', 'font-size:12px;color:#cbd5e1;', 'TON IDENTIFIANT EN LIGNE'),
+      makeEl('div', 'font-size:22px;font-weight:900;color:#ffe600;', state.name + ' ' + state.tag)
+    );
 
+    const inp = makeEl('input');
+    inp.id = 'inp-name';
+    inp.className = 'bs-input';
+    inp.value = state.name;
+    inp.maxLength = 16;
 
-AJOUTER
+    const colRow = makeEl('div', 'display:flex;gap:10px;');
+    ['#ffe600','#38bdf8','#f43f5e','#4ade80','#c084fc'].forEach(c => {
+      const cb = makeEl('button', 'width:36px;height:36px;border-radius:8px;border:3px solid #000;cursor:pointer;background:' + c);
+      cb.onclick = () => { state.nameColor = c; updateLobbyUI(); openModal('profil'); };
+      colRow.appendChild(cb);
+    });
 
-${state.friends.map((f, idx) => <div style="background:#1e3a8a;border:3px solid #000;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;"> <div> <div style="font-weight:900;">${f.online ? '🟢' : '⚫'} ${f.name} <small style="color:#94a3b8;">${f.tag}</small></div> <div style="font-size:11px;color:#cbd5e1;">${f.online ? 'En ligne • Prêt' : 'Hors ligne'}</div> </div> ${f.online ?${f.inParty ? 'Retirer' : 'Inviter'}: ''} </div>).join('')}
-; } else if (type === 'chat') { title.textContent = "CHAT RAPIDE & PINS"; const pins = ["👍 GG !", "😎 Prêt !", "🔥 On gère !", "😂 Haha !", "😡 Vengeance !", "🤝 En équipe !"]; body.innerHTML = 
+    const saveBtn = makeEl('button', 'width:100%;height:50px;font-size:16px;', 'ENREGISTRER');
+    saveBtn.className = 'btn-bs btn-play';
+    saveBtn.onclick = saveProfile;
 
-${pins.map(p => <button class="btn-bs" style="height:56px;background:#1e3a8a;color:#fff;font-size:16px;" onclick="sendPin('${p}')">${p}</button>).join('')}
-; } else if (type === 'boutique') { title.textContent = "BOUTIQUE"; body.innerHTML = 
-⭐Prix Starr300 🪙
-🥊Brawler Aléatoire30 💎
-🪙500 Pièces200 ✨
-; } else if (type === 'quetes') { title.textContent = "QUÊTES"; body.innerHTML = state.quests.map((q, i) => 
+    wrap.append(box, makeEl('label', 'font-weight:800;', 'Modifier ton pseudo :'), inp, makeEl('label', 'font-weight:800;', 'Couleur du nom :'), colRow, saveBtn);
+    body.appendChild(wrap);
 
-${q.title}Progression : ${q.prog} / ${q.max}
-+${q.reward} 🪙
-).join(''); } else if (type === 'routestarr') { title.textContent = "ROUTE STARR"; body.innerHTML = Ouvre des Prix Starr toutes les 5 victoires pour débloquer les 50 brawlers !
-${ARCHETYPES.slice(0,20).map((b,i) => <div class="brawler-card ${state.unlocked.includes(i)?'selected':'locked'}"><b>${b.name}</b><small>${b.rarity}</small></div>).join('')}; } else if (type === 'trophees') { title.textContent = "ROUTE DES TROPHÉES"; body.innerHTML = Ton total : 🏆 ${state.trophies} Trophées
-Chaque victoire rapporte +8 trophées et fait avancer ton compteur vers le prochain Prix Starr (toutes les 5 victoires).
-`;
-} else if (type === 'brawlpass') {
-title.textContent = "BRAWL PASS";
-body.innerHTML = <div style="background:#1e3a8a;padding:16px;border-radius:12px;border:3px solid #000;"> <h3>Saison Brawl 3D</h3><p style="margin:8px 0;">Gagne des parties pour débloquer des pièces, gemmes et Prix Starr bonus.</p> <button class="btn-bs btn-play" style="height:48px;font-size:15px;" onclick="state.coins+=100;updateLobbyUI();closeModal();">Réclamer cadeau quotidien (+100 🪙)</button> </div>;
-} else if (type === 'club') {
-title.textContent = "CLUB BRAWL 3D";
-body.innerHTML = `
-🛡️ Les Légendes 3DMembres en ligne : ${state.friends.filter(f=>f.online).length + 1} / 30
-Astuce : Invite tes amis depuis l'onglet Amis pour jouer en Duo ou 3v3 !
-`;
-}
-}
-function closeModal() { document.getElementById('modal-overlay').style.display = 'none'; }
-function selectBrawler(idx) {
-if (!state.unlocked.includes(idx)) return;
-state.selectedBrawler = idx;
-updateLobbyUI();
-openModal('brawlers');
-}
-function saveProfile() {
-const val = document.getElementById('inp-name').value.trim();
-if (val) state.name = val;
-updateLobbyUI();
-closeModal();
-}
-function addFriend() {
-const val = document.getElementById('inp-friend').value.trim();
-if (!val) return;
-const newF = { name: val.replace('#',''), tag: "#" + Math.floor(100 + Math.random()*899), online: false, inParty: false, brawler: Math.floor(Math.random()*ARCHETYPES.length) };
-state.friends.unshift(newF);
-openModal('amis');
-setTimeout(() => {
-newF.online = true;
-updateLobbyUI();
-showToast(🟢 ${newF.name} vient de se connecter en ligne !);
-if (document.getElementById('modal-title').textContent.includes('AMIS')) openModal('amis');
-}, 2500);
-}
-function toggleParty(idx) {
-const f = state.friends[idx];
-const currentParty = state.friends.filter(x => x.inParty).length;
-if (!f.inParty && currentParty >= 2) return;
-f.inParty = !f.inParty;
-if (f.inParty && state.modeIdx === 0) state.modeIdx = 1;
-updateLobbyUI();
-openModal('amis');
-}
-function showToast(msg) {
-const t = document.getElementById('online-toast');
-t.textContent = msg;
-t.classList.add('show');
-setTimeout(() => t.classList.remove('show'), 3200);
-}
-function sendPin(pin) {
-closeModal();
-const bMe = document.getElementById('bubble-me');
-bMe.textContent = pin;
-bMe.classList.add('show');
-setTimeout(() => bMe.classList.remove('show'), 2500);
-const party = state.friends.filter(f => f.inParty);
-if (party.length > 0) {
-setTimeout(() => {
-const b1 = document.getElementById('bubble-ally1');
-b1.textContent = "👍 Let's go !";
-b1.classList.add('show');
-setTimeout(() => b1.classList.remove('show'), 2500);
-}, 600);
-}
-}
-function buyShop(item, cost) {
-if (item === 'drop' && state.coins >= cost) { state.coins -= cost; state.dropsAvailable++; closeModal(); updateLobbyUI(); handleStarrDropClick(); }
-else if (item === 'brawler' && state.gems >= cost) { state.gems -= cost; unlockRandomBrawler(); closeModal(); updateLobbyUI(); }
-else if (item === 'coins' && state.blings >= cost) { state.blings -= cost; state.coins += 500; closeModal(); updateLobbyUI(); }
-}
-function claimQuest(i) {
-if (state.quests[i].prog >= state.quests[i].max) {
-state.coins += state.quests[i].reward;
-state.quests[i].prog = 0;
-updateLobbyUI();
-openModal('quetes');
-}
-}
-let dropTaps = 0;
-let finalRarity = "Rare";
-const RARITY_COLORS = { "Rare": "#22c55e", "Super Rare": "#3b82f6", "Épique": "#a855f7", "Mythique": "#ef4444", "Légendaire": "#facc15" };
-function rollStarrRarity() {
-const r = Math.random() * 100;
-if (r < 50) return "Rare";
-if (r < 78) return "Super Rare";
-if (r < 93) return "Épique";
-if (r < 98) return "Mythique";
-return "Légendaire";
-}
-function handleStarrDropClick() {
-if (state.dropsAvailable <= 0) {
-showToast("Gagne 5 parties pour débloquer un Prix Starr !");
-return;
-}
-state.dropsAvailable--;
-updateLobbyUI();
-dropTaps = 0;
-finalRarity = rollStarrRarity();
-const ov = document.getElementById('reward-overlay');
-ov.style.display = 'flex';
-document.getElementById('reward-rarity').textContent = "RARE (50%)";
-document.getElementById('reward-rarity').style.color = RARITY_COLORS["Rare"];
-document.getElementById('starr-icon').textContent = "⭐";
-document.getElementById('reward-text').textContent = "Clique sur l'étoile (0/4)";
-document.getElementById('reward-claim-btn').style.display = 'none';
-}
-function tapStarrDrop() {
-if (dropTaps >= 4) return;
-dropTaps++;
-const icon = document.getElementById('starr-icon');
-icon.classList.remove('spin-star');
-void icon.offsetWidth;
-icon.classList.add('spin-star');
-const steps = ["Rare", "Super Rare", "Épique", finalRarity];
-const current = dropTaps < 4 ? steps[Math.min(dropTaps, steps.indexOf(finalRarity))] : finalRarity;
-document.getElementById('reward-rarity').textContent = current.toUpperCase();
-document.getElementById('reward-rarity').style.color = RARITY_COLORS[current];
-document.getElementById('reward-text').textContent = Clique sur l'étoile (${dropTaps}/4);
-if (dropTaps === 4) {
-icon.textContent = "🎁";
-giveStarrReward(finalRarity);
-document.getElementById('reward-claim-btn').style.display = 'flex';
-}
-}
-function unlockRandomBrawler() {
-const locked = ARCHETYPES.map((_, i) => i).filter(i => !state.unlocked.includes(i));
-if (locked.length === 0) { state.coins += 500; return "500 Pièces 🪙 (Tous débloqués !)"; }
-const pick = locked[Math.floor(Math.random() * locked.length)];
-state.unlocked.push(pick);
-return NOUVEAU BRAWLER : ${ARCHETYPES[pick].name} ! 🎉;
-}
-function giveStarrReward(rarity) {
-let msg = "";
-if (rarity === "Rare") { state.coins += 100; msg = "+100 Pièces 🪙"; }
-else if (rarity === "Super Rare") { state.blings += 150; msg = "+150 Blings ✨"; }
-else if (rarity === "Épique") { state.coins += 300; state.gems += 10; msg = "+300 Pièces 🪙 & +10 Gemmes 💎"; }
-else { msg = unlockRandomBrawler(); }
-document.getElementById('reward-text').textContent = msg;
-updateLobbyUI();
-}
-function closeReward() { document.getElementById('reward-overlay').style.display = 'none'; }
-let inGame = false;
-let yaw = 0;
-let player = { x: 0, z: 18, hp: 3800, maxHp: 3800, ammo: 3, superCharge: 0, invisTimer: 0, shieldTimer: 0 };
-let bullets = [];
-let units = [];
-let obstacles = [];
-let keys = {};
-let joyVec = { x: 0, y: 0 };
-let isDraggingCam = false;
-let lastPointerX = 0;
-function startMatch() {
-inGame = true;
-document.getElementById('lobby-ui').style.display = 'none';
-document.getElementById('lobby-bg').style.display = 'none';
-document.getElementById('lobby-vignette').style.display = 'none';
-document.getElementById('game-ui').style.display = 'block';
-lobbyGroup.visible = false;
-arenaGroup.visible = true;
-while (arenaGroup.children.length) arenaGroup.remove(arenaGroup.children[0]);
-bullets = [];
-units = [];
-obstacles = [];
-const mode = state.modes[state.modeIdx];
-const b = ARCHETYPES[state.selectedBrawler];
-player = { x: 0, z: 20, hp: b.hp, maxHp: b.hp, ammo: 3, superCharge: 0, invisTimer: 0, shieldTimer: 0 };
-yaw = 0;
-document.getElementById('hud-brawler').textContent = b.name;
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: mode.ground }));
-floor.rotation.x = -Math.PI / 2;
-arenaGroup.add(floor);
-const wallMat = new THREE.MeshStandardMaterial({ color: mode.wall });
-const bushMat = new THREE.MeshStandardMaterial({ color: 0x15803d, transparent: true, opacity: 0.85 });
-const layout = [
-[-8, 6, 'wall'], [8, 6, 'wall'], [0, 0, 'wall'], [-8, -6, 'wall'], [8, -6, 'wall'],
-[-14, 0, 'bush'], [14, 0, 'bush'], [-4, 12, 'bush'], [4, -12, 'bush']
-];
-layout.forEach(([ox, oz, type]) => {
-const mesh = new THREE.Mesh(
-new THREE.BoxGeometry(3.2, type === 'wall' ? 3.2 : 1.6, 3.2),
-type === 'wall' ? wallMat : bushMat
-);
-mesh.position.set(ox, type === 'wall' ? 1.6 : 0.8, oz);
-arenaGroup.add(mesh);
-if (type === 'wall') obstacles.push({ x: ox, z: oz, r: 2.0 });
-});
-const party = state.friends.filter(f => f.inParty);
-for (let i = 0; i < mode.allies; i++) {
-const bIdx = party[i] ? party[i].brawler : Math.floor(Math.random() * 15);
-spawnUnit(bIdx, 'ally', (i === 0 ? -5 : 5), 20);
-}
-for (let i = 0; i < mode.enemies; i++) {
-const bIdx = Math.floor(Math.random() * ARCHETYPES.length);
-spawnUnit(bIdx, 'enemy', (i - 1) * 7, -20);
-}
-}
-function spawnUnit(bIdx, team, x, z) {
-const b = ARCHETYPES[bIdx];
-const mesh = createBrawlerMesh(bIdx);
-mesh.position.set(x, 0, z);
-arenaGroup.add(mesh);
-units.push({ mesh, bIdx, team, x, z, hp: b.hp, maxHp: b.hp, cd: 1.2 + Math.random() });
-}
-function endMatch(victory) {
-inGame = false;
-arenaGroup.visible = false;
-lobbyGroup.visible = true;
-document.getElementById('game-ui').style.display = 'none';
-document.getElementById('lobby-ui').style.display = 'block';
-document.getElementById('lobby-bg').style.display = 'block';
-document.getElementById('lobby-vignette').style.display = 'block';
-if (victory) {
-state.trophies += 8;
-state.coins += 50;
-state.winsForDrop++;
-state.quests[0].prog = Math.min(state.quests[0].max, state.quests[0].prog + 1);
-if (state.winsForDrop >= 5) {
-state.winsForDrop = 0;
-state.dropsAvailable++;
-showToast("⭐ NOUVEAU PRIX STARR DÉBLOQUÉ !");
-} else {
-showToast(🏆 VICTOIRE ! +8 Trophées (${state.winsForDrop}/5 vers Prix Starr));
-}
-}
-updateLobbyUI();
-}
-function spawnProjectile(x, z, angle, speed, dmg, range, team, color, pierce = false, bounce = false) {
-const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), new THREE.MeshBasicMaterial({ color }));
-mesh.position.set(x, 1.5, z);
-arenaGroup.add(mesh);
-bullets.push({ mesh, x, z, vx: -Math.sin(angle) * speed, vz: -Math.cos(angle) * speed, dmg, dist: 0, maxDist: range, team, pierce, bounce });
-}
-function fireMain() {
-if (!inGame || player.ammo < 1) return;
-player.ammo -= 1;
-player.invisTimer = 0;
-const b = ARCHETYPES[state.selectedBrawler];
-if (b.type === 'dashAttack') {
-moveEntity(player, -Math.sin(yaw) * 4.2, -Math.cos(yaw) * 4.2);
-}
-const count = b.spread;
-for (let i = 0; i < count; i++) {
-const offset = count === 1 ? 0 : (i - (count - 1) / 2) * 0.14;
-spawnProjectile(player.x, player.z, yaw + offset, 34, b.dmg, b.range, 'ally', b.color, b.type === 'pierce', b.type === 'ricochet');
-}
-}
-function useSuper() {
-if (!inGame || player.superCharge < 100) return;
-player.superCharge = 0;
-const b = ARCHETYPES[state.selectedBrawler];
-if (b.superType === 'dash' || b.superType === 'jump') {
-moveEntity(player, -Math.sin(yaw) * 9, -Math.cos(yaw) * 9);
-spawnProjectile(player.x, player.z, yaw, 25, b.dmg * 1.5, 10, 'ally', 0xffe600, true);
-} else if (b.superType === 'heal') {
-player.hp = Math.min(player.maxHp, player.hp + 1800);
-units.filter(u => u.team === 'ally').forEach(u => u.hp = Math.min(u.maxHp, u.hp + 1500));
-} else if (b.superType === 'invis') {
-player.invisTimer = 5.0;
-} else if (b.superType === 'shield') {
-player.shieldTimer = 4.5;
-} else if (b.superType === 'summon' || b.superType === 'turret') {
-spawnUnit(state.selectedBrawler, 'ally', player.x - Math.sin(yaw) * 2.5, player.z - Math.cos(yaw) * 2.5);
-} else {
-for (let i = -3; i <= 3; i++) {
-spawnProjectile(player.x, player.z, yaw + i * 0.12, 38, b.dmg * 1.3, b.range + 6, 'ally', 0xffe600, true, true);
-}
-}
-}
-function moveEntity(ent, dx, dz) {
-let nx = Math.max(-27, Math.min(27, ent.x + dx));
-let nz = Math.max(-27, Math.min(27, ent.z + dz));
-for (const o of obstacles) {
-if (Math.hypot(nx - o.x, nz - o.z) < o.r) return;
-}
-ent.x = nx;
-ent.z = nz;
-}
-window.addEventListener('contextmenu', e => e.preventDefault());
-window.addEventListener('keydown', e => {
-keys[e.code] = true;
-if (e.code === 'Space') useSuper();
-if (e.code === 'Escape') closeModal();
-});
-window.addEventListener('keyup', e => keys[e.code] = false);
-renderer.domElement.addEventListener('mousedown', e => {
-if (!inGame) return;
-if (e.button === 2) fireMain();
-if (e.button === 0) { isDraggingCam = true; lastPointerX = e.clientX; }
-});
-window.addEventListener('mousemove', e => {
-if (!inGame || !isDraggingCam) return;
-const dx = e.clientX - lastPointerX;
-lastPointerX = e.clientX;
-yaw -= dx * 0.0065;
-});
-window.addEventListener('mouseup', () => isDraggingCam = false);
-let camTouchId = null;
-renderer.domElement.addEventListener('touchstart', e => {
-if (!inGame) return;
-for (const t of e.changedTouches) {
-if (t.clientX > window.innerWidth * 0.35 && camTouchId === null) {
-camTouchId = t.identifier;
-lastPointerX = t.clientX;
-}
-}
-}, { passive: true });
-renderer.domElement.addEventListener('touchmove', e => {
-if (!inGame) return;
-for (const t of e.changedTouches) {
-if (t.identifier === camTouchId) {
-const dx = t.clientX - lastPointerX;
-lastPointerX = t.clientX;
-yaw -= dx * 0.008;
-}
-}
-}, { passive: true });
-renderer.domElement.addEventListener('touchend', e => {
-for (const t of e.changedTouches) if (t.identifier === camTouchId) camTouchId = null;
-});
-const joyZone = document.getElementById('joy-zone');
-const joyKnob = document.getElementById('joy-knob');
-joyZone.addEventListener('touchmove', e => {
-e.preventDefault();
-const rect = joyZone.getBoundingClientRect();
-const t = e.touches[0];
-let dx = (t.clientX - (rect.left + rect.width / 2)) / 40;
-let dy = (t.clientY - (rect.top + rect.height / 2)) / 40;
-const len = Math.hypot(dx, dy);
-if (len > 1) { dx /= len; dy /= len; }
-joyVec = { x: dx, y: dy };
-joyKnob.style.transform = translate(${dx * 32}px, ${dy * 32}px);
-}, { passive: false });
-joyZone.addEventListener('touchend', () => { joyVec = { x: 0, y: 0 }; joyKnob.style.transform = 'translate(0,0)'; });
-let lastTime = performance.now();
-function animate(now) {
-requestAnimationFrame(animate);
-const dt = Math.min(0.05, (now - lastTime) / 1000);
-lastTime = now;
-if (!inGame) {
-lobbyGroup.children.forEach((c, idx) => {
-if (idx > 0) c.position.y = Math.sin(now * 0.003 + idx) * 0.05;
-});
-renderer.render(scene, camera);
-return;
-}
-player.ammo = Math.min(3, player.ammo + dt * 0.75);
-if (player.invisTimer > 0) player.invisTimer -= dt;
-if (player.shieldTimer > 0) player.shieldTimer -= dt;
-let forward = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0) - joyVec.y;
-let strafe = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0) + joyVec.x;
-const speed = 11 * dt;
-const vx = (-Math.sin(yaw) * forward + Math.cos(yaw) * strafe) * speed;
-const vz = (-Math.cos(yaw) * forward - Math.sin(yaw) * strafe) * speed;
-moveEntity(player, vx, vz);
-camera.position.set(player.x, 1.85, player.z);
-camera.rotation.order = 'YXZ';
-camera.rotation.set(0, yaw, 0);
-for (let i = units.length - 1; i >= 0; i--) {
-const u = units[i];
-const b = ARCHETYPES[u.bIdx];
-let target = null, bestDist = 999;
-if (u.team === 'enemy' && player.invisTimer <= 0) {
-bestDist = Math.hypot(player.x - u.x, player.z - u.z);
-target = { x: player.x, z: player.z, isPlayer: true };
-}
-units.forEach(other => {
-if (other.team !== u.team) {
-const d = Math.hypot(other.x - u.x, other.z - u.z);
-if (d < bestDist) { bestDist = d; target = other; }
-}
-});
-if (target) {
-const ang = Math.atan2(-(target.x - u.x), -(target.z - u.z));
-u.mesh.rotation.y = ang + Math.PI;
-if (bestDist > b.range * 0.65) {
-moveEntity(u, -Math.sin(ang) * 5.5 * dt, -Math.cos(ang) * 5.5 * dt);
-}
-u.cd -= dt;
-if (u.cd <= 0 && bestDist <= b.range + 4) {
-u.cd = 1.6;
-spawnProjectile(u.x, u.z, ang, 24, b.dmg * 0.6, b.range, u.team, b.color);
-}
-}
-u.mesh.position.set(u.x, 0, u.z);
-}
-for (let i = bullets.length - 1; i >= 0; i--) {
-const p = bullets[i];
-const step = Math.hypot(p.vx * dt, p.vz * dt);
-p.x += p.vx * dt;
-p.z += p.vz * dt;
-p.dist += step;
-p.mesh.position.set(p.x, 1.5, p.z);
-let hitWall = false;
-for (const o of obstacles) {
-if (Math.hypot(p.x - o.x, p.z - o.z) < o.r) {
-if (p.bounce) { p.vx = -p.vx; p.vz = -p.vz; }
-else hitWall = true;
-}
-}
-let removeBullet = hitWall || p.dist >= p.maxDist;
-if (p.team === 'enemy' && Math.hypot(p.x - player.x, p.z - player.z) < 1.1) {
-const mult = player.shieldTimer > 0 ? 0.3 : 1;
-player.hp -= p.dmg * mult;
-removeBullet = true;
-}
-for (let j = units.length - 1; j >= 0; j--) {
-const u = units[j];
-if (u.team !== p.team && Math.hypot(p.x - u.x, p.z - u.z) < 1.2) {
-u.hp -= p.dmg;
-if (p.team === 'ally') player.superCharge = Math.min(100, player.superCharge + 28);
-if (u.hp <= 0) {
-arenaGroup.remove(u.mesh);
-units.splice(j, 1);
-if (u.team === 'enemy') state.quests[1].prog = Math.min(state.quests[1].max, state.quests[1].prog + 1);
-}
-if (!p.pierce) { removeBullet = true; break; }
-}
-}
-if (removeBullet) {
-arenaGroup.remove(p.mesh);
-bullets.splice(i, 1);
-}
-}
-document.getElementById('hp-fill').style.width = ${Math.max(0, (player.hp / player.maxHp) * 100)}%;
-for (let a = 0; a < 3; a++) {
-const fill = Math.max(0, Math.min(1, player.ammo - a)) * 100;
-document.getElementById(ammo-${a}).style.width = ${fill}%;
-}
-const supBtn = document.getElementById('btn-super');
-if (player.superCharge >= 100) supBtn.classList.add('ready');
-else supBtn.classList.remove('ready');
-const enemiesLeft = units.filter(u => u.team === 'enemy').length;
-const alliesLeft = units.filter(u => u.team === 'ally').length + 1;
-document.getElementById('hud-score').textContent = Alliés: ${alliesLeft} | Ennemis: ${enemiesLeft};
-if (player.hp <= 0) endMatch(false);
-else if (enemiesLeft === 0) endMatch(true);
-renderer.render(scene, camera);
-}
-window.addEventListener('resize', () => {
-camera.aspect = window.innerWidth / window.innerHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(window.innerWidth, window.innerHeight);
-});
-updateLobbyUI();
-requestAnimationFrame(animate);
+  } else if (type === 'amis') {
+    title.textContent = 'AMIS & GROUPE';
+    const wrap = makeEl('div', 'max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:12px;');
+
+    const addRow = makeEl('div', 'display:flex;gap:8px;');
+    const inp = makeEl('input');
+    inp.id = 'inp-friend';
+    inp.className = 'bs-input';
+    inp.placeholder = "Écris le pseudo ou #TAG d'un ami...";
+
+    const addBtn = makeEl('button', 'padding:0 16px;', 'AJOUTER');
+    addBtn.className = 'btn-bs btn-friends';
+    addBtn.onclick = addFriend;
+    addRow.append(inp, addBtn);
+    wrap.appendChild(addRow);
+
+    state.friends.forEach((f, idx) => {
+      const row = makeEl('div', 'background:#1e3a8a;border:3px solid #000;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;');
+      const info = makeEl('div');
+      info.append(
+        makeEl('div', 'font-weight:900;', (f.online ? '🟢 ' : '⚫ ') + f.name + ' (' + f.tag + ')'),
+        makeEl('div', 'font-size:11px;color:#cbd5e1;', f.online ? 'En ligne • Prêt' : 'Hors ligne')
+      );
+      row.appendChild(info);
+
+      if (f.online) {
+        const invBtn = makeEl('button', 'padding:8px 12px;color:#fff;background:' + (f.inParty ? '#ef4444' : '#22c55e'), f.inParty ? 'Retirer' : 'Inviter');
+        invBtn.className = 'btn-bs';
